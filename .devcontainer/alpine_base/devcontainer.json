@@ -1,0 +1,30 @@
+{
+    "name": "Alipine-Dev-Base",
+    "build": {
+        "dockerfile": "Dockerfile"
+    },
+    // "remoteUser": "root",
+    "runArgs": [
+        "--env-file",".devcontainer/devcontainer.env",
+        "--name","alpine-dev-base"
+    ],
+    "features": {
+    "ghcr.io/cirolosapio/devcontainers-features/alpine-ohmyzsh:0": {}
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "mechatroner.rainbow-csv",
+                "ms-python.python",
+                "ms-python.black-formatter"
+            ],
+            "settings": {
+                "python.terminal.activateEnvInCurrentTerminal": true,
+                "python.defaultInterpreterPath": "${containerWorkspaceFolder}/.venv/bin/python"
+            }
+        }
+    },
+    "initializeCommand": "if [ -n \"${localEnv:WSL_DISTRO_NAME}\" ]; then op.exe inject -f -i .devcontainer/devcontainer.env.tpl -o .devcontainer/devcontainer.env; else op inject -f -i .devcontainer/devcontainer.env.tpl -o .devcontainer/devcontainer.env; fi",
+    "postCreateCommand": "python -m venv .venv && apk add --no-cache git zsh starship && mkdir -p ~/.config && starship preset bracketed-segments -o ~/.config/starship.toml",
+    "postStartCommand": "rm .devcontainer/devcontainer.env"
+}
