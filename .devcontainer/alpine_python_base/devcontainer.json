@@ -1,7 +1,10 @@
 {
     "name": "Alipine-Dev-Base",
     "build": {
-        "dockerfile": "Dockerfile"
+        "dockerfile": "Dockerfile",
+        "args": {
+            "BUILD_ENV": "dev"
+        }
     },
     // "remoteUser": "root",
     "runArgs": [
@@ -9,7 +12,8 @@
         "--name","alpine-dev-base"
     ],
     "features": {
-    "ghcr.io/cirolosapio/devcontainers-features/alpine-ohmyzsh:0": {}
+    "ghcr.io/tculpepp/devcontainer-features/alpine-starship:latest": {},
+    "ghcr.io/tculpepp/devcontainer-features/alpine-zsh:0": {}
     },
     "customizations": {
         "vscode": {
@@ -20,11 +24,10 @@
             ],
             "settings": {
                 "python.terminal.activateEnvInCurrentTerminal": true,
-                "python.defaultInterpreterPath": "${containerWorkspaceFolder}/.venv/bin/python"
+                "python.defaultInterpreterPath": "/opt/venv/bin/python"
             }
         }
     },
     "initializeCommand": "if [ -n \"${localEnv:WSL_DISTRO_NAME}\" ]; then op.exe inject -f -i .devcontainer/devcontainer.env.tpl -o .devcontainer/devcontainer.env; else op inject -f -i .devcontainer/devcontainer.env.tpl -o .devcontainer/devcontainer.env; fi",
-    "postCreateCommand": "python -m venv .venv && apk add --no-cache git zsh starship && mkdir -p ~/.config && starship preset bracketed-segments -o ~/.config/starship.toml",
     "postStartCommand": "rm .devcontainer/devcontainer.env"
 }
